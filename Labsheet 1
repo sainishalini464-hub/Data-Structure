@@ -1,0 +1,30 @@
+import random
+import time
+
+def linear_search(arr, target):
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+    return -1
+
+def main():
+    sizes = [10000, 50000, 100000]
+    print("--- Linear Search (O(n)) ---")
+    
+    for n in sizes:
+        # Generate a random array of size n with positive integers
+        arr = [random.randint(1, 1000000) for _ in range(n)]
+        
+        # Set target = -1 to guarantee worst-case O(n) traversal
+        target = -1
+        
+        start_time = time.perf_counter_ns()
+        linear_search(arr, target)
+        end_time = time.perf_counter_ns()
+        
+        # Convert nanoseconds to microseconds
+        duration_micros = (end_time - start_time) // 1000
+        print(f"Array size n = {n:>7,} | Execution time: {duration_micros:>8,} µs")
+
+if __name__ == "__main__":
+    main()
