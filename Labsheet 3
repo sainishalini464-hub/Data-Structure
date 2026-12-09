@@ -1,0 +1,96 @@
+#include <iostream>
+using namespace std;
+
+// Node structure for Doubly Linked List
+struct DNode {
+    int data;
+    DNode* prev;
+    DNode* next;
+    DNode(int v) : data(v), prev(nullptr), next(nullptr) {}
+};
+
+// Custom Doubly Linked List structure
+struct DLL {
+    DNode* head = nullptr;
+
+    // Insert at a given 0-based position (defaults to beginning)
+    void insert(int v, int pos = 0) {
+        DNode* n = new DNode(v);
+        if (pos == 0 || !head) {
+            n->next = head;
+            if (head) head->prev = n;
+            head = n;
+            return;
+        }
+
+        DNode* curr = head;
+        for (int i = 0; i < pos - 1 && curr->next; i++) {
+            curr = curr->next;
+        }
+
+        n->next = curr->next;
+        n->prev = curr;
+        if (curr->next) {
+            curr->next->prev = n;
+        }
+        curr->next = n;
+    }
+
+    // Remove the first occurrence of a key
+    void remove(int key) {
+        if (!head) return;
+
+        DNode* curr = head;
+        while (curr && curr->data != key) {
+            curr = curr->next;
+        }
+
+        // Key not found
+        if (!curr) return;
+
+        // If node to be deleted is head
+        if (curr == head) {
+            head = curr->next;
+        }
+
+        // Update next node's prev pointer
+        if (curr->next) {
+            curr->next->prev = curr->prev;
+        }
+
+        // Update previous node's next pointer
+        if (curr->prev) {
+            curr->prev->next = curr->next;
+        }
+
+        delete curr;
+    }
+
+    // Display forward
+    void display() {
+        DNode* curr = head;
+        cout << "NULL <-> ";
+        while (curr) {
+            cout << curr->data << " <-> ";
+            curr = curr->next;
+        }
+        cout << "NULL" << endl;
+    }
+};
+
+int main() {
+    DLL dlist;
+    dlist.insert(10);      // List: 10
+    dlist.insert(20, 1);   // List: 10 <-> 20
+    dlist.insert(30, 2);   // List: 10 <-> 20 <-> 30
+    dlist.insert(5, 0);    // List: 5 <-> 10 <-> 20 <-> 30
+
+    cout << "DLL after insertions: ";
+    dlist.display();
+
+    dlist.remove(20);
+    cout << "DLL after removing 20: ";
+    dlist.display();
+
+    return 0;
+}
