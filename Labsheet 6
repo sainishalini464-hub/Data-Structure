@@ -1,0 +1,87 @@
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+# Create the root node
+root = Node(10)
+
+# Create left and right children of root
+root.left = Node(5)
+root.right = Node(20)
+
+# Create children of node 5
+root.left.left = Node(3)
+root.left.right = Node(7)
+
+# Print the binary tree
+print("Binary Tree:")
+print("     ", root.data)
+print("     /   \\")
+print("   ", root.left.data, "  ", root.right.data)
+print("   / \\")
+print(" ", root.left.left.data, " ", root.left.right.data)
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+# Constructing the same tree from your notes
+root = Node(10)
+root.left = Node(5)
+root.right = Node(20)
+root.left.left = Node(3)
+root.left.right = Node(7)
+
+# 1. Inorder Traversal (Left -> Root -> Right) using a loop
+def inorder_loop(root):
+    stack = []
+    curr = root
+    while curr is not None or len(stack) > 0:
+        while curr is not None:
+            stack.append(curr)
+            curr = curr.left
+        curr = stack.pop()
+        print(curr.data, end=" ")
+        curr = curr.right
+
+# 2. Preorder Traversal (Root -> Left -> Right) using a loop
+def preorder_loop(root):
+    if root is None:
+        return
+    stack = [root]
+    while len(stack) > 0:
+        curr = stack.pop()
+        print(curr.data, end=" ")
+        # Push right first so left is processed first
+        if curr.right is not None:
+            stack.append(curr.right)
+        if curr.left is not None:
+            stack.append(curr.left)
+
+# 3. Postorder Traversal (Left -> Right -> Root) using loops
+def postorder_loop(root):
+    if root is None:
+        return
+    stack1 = [root]
+    stack2 = []
+    while len(stack1) > 0:
+        curr = stack1.pop()
+        stack2.append(curr)
+        if curr.left is not None:
+            stack1.append(curr.left)
+        if curr.right is not None:
+            stack1.append(curr.right)
+    while len(stack2) > 0:
+        print(stack2.pop().data, end=" ")
+
+print("Inorder: ", end="")
+inorder_loop(root)      # Output: 3 5 7 10 20
+
+print("\nPreorder: ", end="")
+preorder_loop(root)     # Output: 10 5 3 7 20
+
+print("\nPostorder: ", end="")
+postorder_loop(root)    # Output: 3 7 5 20 10
