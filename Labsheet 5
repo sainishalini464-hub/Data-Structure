@@ -1,0 +1,67 @@
+class Stack:
+    def __init__(self):
+        self.items = []
+
+    def push(self, item):
+        self.items.append(item)
+
+    def pop(self):
+        return self.items.pop() if self.items else None
+
+    def peek(self):
+        return self.items[-1] if self.items else None
+
+    def is_empty(self):
+        return len(self.items) == 0
+
+
+def precedence(op):
+    if op == '^':
+        return 3
+    if op in ('*', '/'):
+        return 2
+    if op in ('+', '-'):
+        return 1
+    return 0
+
+
+def infix_to_postfix(expression):
+    stack = Stack()
+    postfix = ""
+
+    for ch in expression:
+        # 1. If the character is an operand (letter or digit), add to output
+        if ch.isalnum():
+            postfix += ch
+
+        # 2. If the character is '(', push it to the stack
+        elif ch == '(':
+            stack.push(ch)
+
+        # 3. If the character is ')', pop until '(' is encountered
+        elif ch == ')':
+            while not stack.is_empty() and stack.peek() != '(':
+                postfix += stack.pop()
+            stack.pop()  # Remove '(' from the stack
+
+        # 4. If the character is an operator
+        elif ch in ('+', '-', '*', '/', '^'):
+            while (not stack.is_empty() and 
+                   precedence(stack.peek()) >= precedence(ch)):
+                # Note: '^' is right-associative, so only pop strictly greater precedence for '^'
+                if ch == '^' and precedence(stack.peek()) == precedence(ch):
+                    break
+                postfix += stack.pop()
+            stack.push(ch)
+
+    # 5. Pop all remaining operators from the stack
+    while not stack.is_empty():
+        postfix += stack.pop()
+
+    return postfix
+
+
+# Example usage from your assignment:
+expr = "A+(B*C)"
+print("Infix:  ", expr)
+print("Postfix:", infix_to_postfix(expr))  # Output: ABC*+
